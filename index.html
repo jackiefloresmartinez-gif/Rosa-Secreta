@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rosa Secreta | Lencería, Moda & Belleza</title>
+    <!-- Fuentes de Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* --- PALETA DE COLORES --- */
+        :root {
+            --nude-bg: #FDFBF7;
+            --nude-dark: #EADCD3;
+            --pink-soft: #FDE2E4;
+            --pink-accent: #F4ACB7;
+            --pink-hover: #E598A3;
+            --text-dark: #5C4A4D;
+            --white: #FFFFFF;
+            --wa-green: #25D366;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Jost', sans-serif;
+            background-color: var(--nude-bg);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        h1, h2, h3, .logo-text {
+            font-family: 'Dancing Script', cursive;
+            font-weight: 700;
+        }
+
+        /* --- CONTENEDOR DE FLORES ANIMADAS --- */
+        #flower-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none; /* Para que no interfieran con los clics */
+            z-index: 0; /* Detrás de todo el contenido */
+            overflow: hidden;
+        }
+
+        .flower-petal {
+            position: absolute;
+            top: -10%;
+            user-select: none;
+            animation: fall linear infinite;
+            filter: drop-shadow(0 2px 4px rgba(244, 172, 183, 0.3));
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(110vh) translateX(20px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* --- HEADER GLASSMORPHISM --- */
+        header {
+            background-color: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(244, 172, 183, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transition: all 0.3s ease;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--pink-accent);
+        }
+
+        .logo-text {
+            font-size: 2.2rem;
+            color: var(--pink-accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 1.05rem;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--pink-accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover { color: var(--pink-accent); }
+        .nav-links a:hover::after { width: 100%; }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background: linear-gradient(rgba(253, 251, 247, 0.8), rgba(253, 251, 247, 0.9)), url('fondo-rosas.jpg') center/cover no-repeat;
+            min-height: 70vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 2; /* Por encima de las flores */
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(255,255,255,0.9);
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            font-weight: 400;
+            max-width: 650px;
+            margin-bottom: 35px;
+            line-height: 1.6;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        .trust-bar {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #7A6367;
+            background: var(--white);
+            padding: 8px 16px;
+            border-radius: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+            border: 1px solid var(--pink-soft);
+        }
+
+        .btn {
+            background-color: var(--pink-accent);
+            color: var(--white);
+            padding: 14px 40px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            box-shadow: 0 8px 20px rgba(244, 172, 183, 0.4);
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background-color: var(--pink-hover);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 25px rgba(244, 172, 183, 0.6);
+        }
+
+        /* --- SECCIONES --- */
+        .category-section {
+            padding: 80px 5%;
+            max-width: 1250px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2; /* Por encima de las flores */
+            opacity: 0;
+            transform: translateY(60px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .category-section.section-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3.8rem;
+            margin-bottom: 50px;
+            color: var(--pink-accent);
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::after {
+            content: '🌸';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.5rem;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 35px;
+        }
+
+        .product-card {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(5px); /* Efecto cristal para que se vean un poco las flores detrás */
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(234, 220, 211, 0.4);
+            transition: transform 0.4s ease, box-shadow 0.4s ease, opacity 0.6s ease-out;
+            border: 1px solid transparent;
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .product-card.card-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .product-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 15px 40px rgba(244, 172, 183, 0.3);
+            border-color: var(--pink-soft);
+        }
+
+        .product-img-wrapper {
+            overflow: hidden;
+            height: 350px; 
+        }
+
+        .product-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .product-card:hover .product-img {
+            transform: scale(1.05);
+        }
+
+        .product-info {
+            padding: 25px 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .subcategory-tag {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #B89A9F;
+            margin-bottom: 10px;
+            display: block;
+            font-weight: 600;
+        }
+
+        .product-title {
+            font-size: 1.6rem;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+            line-height: 1.2;
+        }
+
+        .product-size {
+            font-size: 0.95rem;
+            color: #8c7679;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .product-price {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--pink-accent);
+            margin-bottom: 20px;
+        }
+
+        /* --- BOTÓN WHATSAPP FLOTANTE --- */
+        .float-wa {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--wa-green);
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 35px;
+            box-shadow: 0px 4px 15px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: transform 0.3s ease;
+            animation: bounce 2s infinite;
+        }
+
+        .float-wa:hover {
+            transform: scale(1.1);
+            animation: none;
+        }
+
+        footer {
+            background-color: var(--nude-dark);
+            color: var(--text-dark);
+            text-align: center;
+            padding: 50px 20px;
+            margin-top: 50px;
+            border-top: 1px solid var(--white);
+            position: relative;
+            z-index: 2;
+        }
+
+        footer h3 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3.5rem; }
+            .nav-links { display: none; }
+            .section-title { font-size: 3rem; }
+            .trust-bar { flex-direction: column; gap: 15px; }
+            .float-wa { width: 55px; height: 55px; bottom: 20px; right: 20px; font-size: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Contenedor para las flores animadas -->
+    <div id="flower-container"></div>
+
+    <header>
+        <a href="#" class="logo-container">
+            <img src="Gallery/logo.png" alt="Logo Rosa Secreta" class="logo-img">
+            <span class="logo-text">Rosa Secreta</span>
+        </a>
+        <nav class="nav-links">
+            <a href="#ropa">Ropa & Lencería</a>
+            <a href="#belleza">Perfumería</a>
+            <a href="#accesorios">Accesorios</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Suave, delicada y secreta</h1>
+        <p>Descubre nuestra exclusiva selección de lencería, moda femenina y detalles creados para resaltar tu esencia natural.</p>
+        
+        <div class="trust-bar">
+            <div class="trust-item">🛍️ Entregas en Aguascalientes</div>
+            <div class="trust-item">💖 Atención 100% Personalizada</div>
+            <div class="trust-item">📦 Envíos a todo México</div>
+        </div>
+
+        <a href="#ropa" class="btn" style="animation: fadeInUp 1s ease-out 0.9s both;">Ver Colección 🎀</a>
+    </section>
+
+    <!-- SECCIÓN DE ROPA Y LENCERÍA -->
+    <section class="category-section" id="ropa">
+        <h2 class="section-title">Ropa & Lencería</h2>
+        <div class="product-grid">
+            
+            <div class="product-card">
+                <div class="product-img-wrapper">
+                    <img src="Gallery/banadorgirasol.png" alt="Bañador Girasol" class="product-img" loading="lazy">
+                </div>
+                <div class="product-info">
+                    <span class="subcategory-tag">Trajes de Baño</span>
+                    <h3 class="product-title">Bañador Girasol</h3>
+                    <div class="product-size">Talla: Chica</div>
+                    <p class="product-price">$290 MXN</p>
+                    <button class="btn" onclick="comprarWhatsApp('Bañador Girasol (Talla Chica)', 'Ropa', '$290 MXN')">Lo quiero 🎀</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img-wrapper">
+                    <img src="Gallery/pantsnegro1.png" alt="Pants Negro" class="product-img" loading="lazy">
+                </div>
+                <div class="product-info">
+                    <span class="subcategory-tag">Ropa Casual</span>
+                    <h3 class="product-title">Pants Negro Casual</h3>
+                    <div class="product-size">Talla: Mediana</div>
+                    <p class="product-price">$320 MXN</p>
+                    <button class="btn" onclick="comprarWhatsApp('Pants Negro Casual (Talla Mediana)', 'Ropa', '$320 MXN')">Lo quiero 🎀</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img-wrapper">
+                    <img src="Gallery/pijamaazul1.png" alt="Pijama Azul" class="product-img" loading="lazy">
+                </div>
+                <div class="product-info">
+                    <span class="subcategory-tag">Pijamas</span>
+                    <h3 class="product-title">Pijama Azul</h3>
+                    <div class="product-size">Talla: Unitalla</div>
+                    <p class="product-price">$240 MXN</p>
+                    <button class="btn" onclick="comprarWhatsApp('Pijama Azul (Unitalla)', 'Ropa', '$240 MXN')">Lo quiero 🎀</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img-wrapper">
+                    <img src="Gallery/pijamacoral1.png" alt="Pijama Coral" class="product-img" loading="lazy">
+                </div>
+                <div class="product-info">
+                    <span class="subcategory-tag">Pijamas</span>
+                    <h3 class="product-title">Pijama Coral</h3>
+                    <div class="product-size">Talla: Unitalla</div>
+                    <p class="product-price">$240 MXN</p>
+                    <button class="btn" onclick="comprarWhatsApp('Pijama Coral (Unitalla)', 'Ropa', '$240 MXN')">Lo quiero 🎀</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE PERFUMERÍA -->
+    <section class="category-section" id="belleza">
+        <h2 class="section-title">Perfumería</h2>
+        <div class="product-grid">
+            
+            <div class="product-card">
+                <div class="product-img-wrapper">
+                    <img src="Gallery/bonita1.png" alt="Perfume Bonita" class="product-img" loading="lazy">
+                </div>
+                <div class="product-info">
+                    <span class="subcategory-tag">Fragancias</span>
+                    <h3 class="product-title">Perfume Bonita</h3>
+                    <div class="product-size">Pour Femme</div>
+                    <p class="product-price">$360 MXN</p>
+                    <button class="btn" onclick="comprarWhatsApp('Perfume Bonita', 'Perfumería', '$360 MXN')">Lo quiero 🎀</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img-wrapper">
+                    <img src="Gallery/eshal.png" alt="Perfume Eshal" class="product-img" loading="lazy">
+                </div>
+                <div class="product-info">
+                    <span class="subcategory-tag">Fragancias</span>
+                    <h3 class="product-title">Perfume Eshal</h3>
+                    <div class="product-size">Musk</div>
+                    <p class="product-price">$360 MXN</p>
+                    <button class="btn" onclick="comprarWhatsApp('Perfume Eshal', 'Perfumería', '$360 MXN')">Lo quiero 🎀</button>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE ACCESORIOS -->
+    <section class="category-section" id="accesorios">
+        <h2 class="section-title">Accesorios & Detalles</h2>
+        <div class="product-grid">
+            
+            <div class="product-card">
+                <div class="product-img-wrapper">
+                    <img src="Gallery/onduladortela.png" alt="Ondulador de Cabello" class="product-img" loading="lazy">
+                </div>
+                <div class="product-info">
+                    <span class="subcategory-tag">Accesorios para Cabello</span>
+                    <h3 class="product-title">Ondulador de Satín</h3>
+                    <div class="product-size">No daña el cabello</div>
+                    <p class="product-price">$250 MXN</p>
+                    <button class="btn" onclick="comprarWhatsApp('Ondulador de Satín', 'Accesorios', '$250 MXN')">Lo quiero 🎀</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <h3>Rosa Secreta</h3>
+        <p>Gracias por tu preferencia 🌸</p>
+        <p style="margin-top: 10px; font-size: 0.9rem; opacity: 0.8;">© 2026 Rosa Secreta Aguascalientes. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- Botón flotante de WhatsApp General -->
+    <a href="https://wa.me/524491243052?text=Hola%20Rosa%20Secreta%2C%20tengo%20una%20duda%20sobre%20sus%20productos%20%F0%9F%8C%B8" class="float-wa" target="_blank">
+        💬
+    </a>
+
+    <!-- SCRIPT PARA INTERACCIONES, WHATSAPP Y FLORES ANIMADAS -->
+    <script>
+        function comprarWhatsApp(producto, categoria, precio) {
+            const telefono = "524491243052";
+            const mensaje = `¡Hola! 🎀 Vengo de la tienda online de Rosa Secreta y me enamoré de este artículo:\n\n✨ *${producto}*\n📂 *Categoría:* ${categoria}\n🏷️ *Precio:* ${precio}\n\n¿Me podrías confirmar si lo tienen disponible, por favor? 🌸`;
+            const url = `https://wa.me/${telefono}?text=${encodeURIComponent(mensaje)}`;
+            window.open(url, '_blank');
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
+            
+            /* --- GENERADOR DE FLORES ANIMADAS --- */
+            const flowerContainer = document.getElementById('flower-container');
+            const flowerIcons = ['🌸', '💮', '🌺', '🎀'];
+
+            function createFlower() {
+                const flower = document.createElement('div');
+                flower.classList.add('flower-petal');
+                
+                // Elegir una flor al azar
+                flower.innerText = flowerIcons[Math.floor(Math.random() * flowerIcons.length)];
+
+                // Propiedades aleatorias (Posición inicial, tamaño y duración de la caída)
+                flower.style.left = Math.random() * 100 + 'vw';
+                flower.style.fontSize = (Math.random() * 15 + 15) + 'px'; // Entre 15px y 30px
+                flower.style.animationDuration = (Math.random() * 8 + 8) + 's'; // Caen entre 8s y 16s
+                
+                flowerContainer.appendChild(flower);
+
+                // Eliminar la flor una vez que termina de caer para no saturar la página
+                setTimeout(() => {
+                    flower.remove();
+                }, 16000); 
+            }
+
+            // Crear una nueva flor cada 600 milisegundos
+            setInterval(createFlower, 600);
+
+
+            /* --- OBSERVADORES DE ANIMACIÓN (SCROLL) --- */
+            const sectionObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('section-visible');
+                        observer.unobserve(entry.target); 
+                    }
+                });
+            }, { threshold: 0.1 }); 
+
+            const sections = document.querySelectorAll('.category-section');
+            sections.forEach(section => {
+                sectionObserver.observe(section);
+            });
+
+            const cardObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        setTimeout(() => {
+                            entry.target.classList.add('card-visible');
+                        }, 100);
+                        observer.unobserve(entry.target); 
+                    }
+                });
+            }, { threshold: 0.15 });
+
+            const cards = document.querySelectorAll('.product-card');
+            cards.forEach(card => {
+                cardObserver.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>
